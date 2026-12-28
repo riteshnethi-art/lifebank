@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.pgdata
+.next
+node_modules
+coverage
+.vitest
+*.log
+.vercel

@@ -1,0 +1,1 @@
+ALTER TABLE "notifications" ALTER COLUMN "kind" SET DATA TYPE varchar(80);
