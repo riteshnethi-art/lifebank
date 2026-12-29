@@ -234,7 +234,7 @@ Here is what each section of the site is for, in everyday language:
 | **Requests** | Browse open blood requests. Tabs: "Network requests" (everyone), "Matched to me" (donors who got alerted), "My requests" (your own) |
 | **Request detail** | Full details of one request. Donors can accept or decline here. Requesters see accepted donors' phones here. Signed-in users can report abuse |
 | **Create request** | Form to post a new blood need |
-| **Register / Sign in** | Account creation and login. The login page even has a "Fill demo credentials" button for the sample accounts |
+| **Register / Sign in** | Account creation and login. When running locally, the login page has a "Fill demo credentials" button for the sample accounts; the live site hides demo credentials (decided 2026-12-29 after the security audit) |
 | **Verify** | Finish email and phone verification (with resend buttons) |
 | **Forgot / Reset password** | Recover your account with a single-use, 30-minute link |
 | **Dashboard** | Your personal home: your donor status card, your requests, the requests matched to you, your notifications, and unread counts |
@@ -284,7 +284,7 @@ The software is ready. What remains is **operational and legal setup**, not codi
 
 - **Host it** on a reliable server with a real domain (the project is already configured for Vercel; a managed PostgreSQL database like Neon works for the database).
 - **Connect real email and SMS** providers so verification links and codes actually reach people.
-- **Turn off the developer helpers** (the "local mailbox" that shows codes, and demo credentials).
+- **Turn off the developer helpers** (the "local mailbox" that shows codes, and demo credentials). Demo credentials are already hidden in the published version; set real email/SMS delivery so new signups can verify their email and phone.
 - **Set proper secrets** for the live environment and use HTTPS.
 - **Backups and monitoring** for the database and for email/SMS delivery failures.
 - **A staffed moderation process** for reports and a hospital-verification process.
