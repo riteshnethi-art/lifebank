@@ -211,6 +211,8 @@ The seed creates an admin, a combined donor/requester, 20 individually varied do
 - Admin: `admin@lifebank.local` / `AdminPass123!`
 - Other seeded donors: their listed email / `DonorPass123!`
 
+The login page shows these demo credentials with a "Fill demo credentials" button only during local `npm run dev`, or on a demo deployment where `NEXT_PUBLIC_SHOW_DEMO_CREDENTIALS=true` is explicitly set. Production builds hide them by default (see audit finding S-1).
+
 ### 4. Start
 
 ```bash

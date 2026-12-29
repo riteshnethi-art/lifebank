@@ -35,6 +35,7 @@ This checklist distinguishes controls implemented in code from operational work 
 
 - [ ] Use a secrets manager for `JWT_SECRET`, database, SMTP, and SMS credentials; rotate them according to policy.
 - [ ] Set `DEV_MAILBOX=false` and confirm no verification tokens are returned in public responses.
+- [ ] Rotate or disable the seeded demo accounts before storing any real data. The login page hides demo credentials in production builds; only set `NEXT_PUBLIC_SHOW_DEMO_CREDENTIALS=true` on a disposable demo/staging deployment with no real data.
 - [ ] Use production HTTPS and the exact public `APP_ORIGIN`; do not use a wildcard CORS origin.
 - [ ] Configure real email and SMS providers, SPF/DKIM/DMARC, delivery logs, retry policy, and provider failure alerts.
 - [ ] Put the app behind a trusted proxy that sets forwarding headers; otherwise client-IP limiting depends on direct connection metadata.

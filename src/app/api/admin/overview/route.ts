@@ -9,7 +9,8 @@ export const GET = apiRoute(async (request) => {
     resource: z.enum(["stats", "users", "requests", "reports"]).default("stats"),
     search: z.string().trim().max(120).default(""),
     status: z.string().optional(),
-    urgency: z.enum(["critical", "urgent", "standard"]).optional(),
+    // The admin UI sends `urgency=` for "all levels"; treat an empty value as no filter.
+    urgency: z.preprocess((value) => (value === "" ? undefined : value), z.enum(["critical", "urgent", "standard"]).optional()),
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(50).default(20),
   }));
